@@ -1,5 +1,5 @@
 // Bump CACHE when you want to force-refresh the precached files.
-const CACHE = 'five-ps-v8';
+const CACHE = 'five-ps-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -59,6 +59,7 @@ function reminderDue(rec, now) {
   const done = rec.date === today ? rec.done : []; // a record from an earlier day means nothing is done today
   return done.length < Object.keys(PS_NAMES).length;
 }
+const EVENING_LINE = ' Before you reach for YouTube: one 10-minute squeeze.'; // keep in sync with index.html
 const parseDay = (str) => { const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); };
 // the P that has been quiet longest (3+ days), from the last-done dates the page mirrored into IndexedDB
 function neglectLine(rec, now) {
@@ -78,7 +79,7 @@ function reminderText(rec, now) {
   const left = Object.keys(PS_NAMES).filter(id => !done.includes(id)).map(id => PS_NAMES[id]);
   return {
     title: '🍊 Squeeze the juice',
-    body: (done.length ? `${done.length} of ${total} P’s done. Still to go: ${left.join(', ')}.` : 'Nothing squeezed yet today. A few quick wins and the day is yours.') + neglectLine(rec, now),
+    body: (done.length ? `${done.length} of ${total} P’s done. Still to go: ${left.join(', ')}.` : 'Nothing squeezed yet today. A few quick wins and the day is yours.') + neglectLine(rec, now) + EVENING_LINE,
   };
 }
 

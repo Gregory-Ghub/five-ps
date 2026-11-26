@@ -23,15 +23,31 @@ It's a single static page with no build step, no dependencies and no account. It
 - An orange fills in one segment per P, and a juice glass fills alongside it. All six triggers a squeeze celebration with sound and a quote.
 
 **To-do list**
-- Everything you planned on an earlier day and never did collects in a **📋 To-do** card at the top of the Today tab, oldest first.
-- Add an item to tomorrow's plan (or to whichever future day you're viewing), add them all at once, log one as **done today**, or remove it. Adding *copies* the task, so history still shows the original as planned-but-missed.
+- One card at the top of the Today tab with everything you said you'd do: **⭐ your first move** (set the night before), **today's plan**, and a **catch-up** list of plans from earlier days that never got done (oldest first).
+- **Quick add:** pick a P, type the task, press Enter. It goes straight onto today's list (or the future day you're viewing).
+- Every item has **▶ Start**. Catch-up items can also be added to today (or all at once), logged as **done today**, or removed. Adding *copies* the task, so history still shows the original as planned-but-missed.
+- Items you keep pushing are flagged (**🔁 missed 3×**) with an offer to **📁 break it into steps**, which turns it into a project.
+
+**Projects**
+- For bigger things you keep meaning to finish. Give a project a P, then add small, concrete steps.
+- The next step is always shown with **▶ Start** and **✔ Done**. Finishing a step logs it under the project's P, so project work squeezes the day too. Finish the last step and the project moves to the Finished line.
+
+**Squeeze sessions**
+- **▶ Start** on any task opens a full-screen timer. First it asks how much you've got: **5 min** (running on empty), **10** or **25**. Tired counts, and starting is the hard part.
+- When time's up: **Finished it** (logs the task as done), **+10 min**, or **Stop here** (logs "⏱ N min on: task" as progress for that P). A running session survives a reload, and you get a chime, plus a notification if the app is in the background and notifications are on.
+
+**Evening mode**
+- From 19:00 (change it, or turn it off, in the footer) a **🌙 Win the evening** card appears at the top of Today, for the hours that usually disappear into YouTube. It offers three good next moves (your first move, today's plan, the oldest catch-up item, a P you haven't done, a project step), each with **▶ Start**.
+- Any finished task, or a session of 5+ minutes, in the evening **wins the evening**. The card counts evenings won and then offers to log your downtime as 🎮 Play: guilt-free, because you earned it.
+- **⭐ Tomorrow's first move:** decide tonight what you'll do first tomorrow. It waits at the top of tomorrow's to-do.
 
 **Nudges**
-- When a P has gone quiet for **3 days**, a banner encourages you, names the P, and offers an idea you can drop into its input with one tap. Dismiss it to hide it until tomorrow.
-- The daily reminder notification also names the P that has been quiet longest.
+- When a P has gone quiet for **3 days**, its card glows, shows a **QUIET N DAYS** badge and jumps to the front of the grid. A banner in that P's color names it and offers **▶ Do it now** (a squeeze session on a suggested idea) or **Use this idea**. At 5+ days it pushes harder.
+- **Later** hides the banner for 3 hours, not the whole day.
+- The daily reminder notification names the P that has been quiet longest. On an installed app the icon badge shows how many P's are quiet plus how many plans are waiting.
 
 **Streaks and motivation**
-- **Streak shields:** every 7 fully squeezed days in a row earns a shield (max 2). A missed day spends a shield instead of resetting your streak ("never miss twice").
+- **Streak:** fully squeezed days in a row. Miss a day and it starts again (your best is kept). The "never miss twice" banner helps you bounce back the day after a miss.
 - **Heatmap** of the last 26 weeks, and a **weekly balance radar** that points out your most neglected P.
 - **Wild Card:** a daily surprise challenge aimed at the P you've neglected most this week.
 - **Juice Oracle:** random facts about you, drawn from your own data.
@@ -48,7 +64,7 @@ It's a single static page with no build step, no dependencies and no account. It
 **App behavior**
 - Installable (PWA) with an **Install app** button. On iPhone it shows the Share → Add to Home Screen steps.
 - Works offline through a service worker.
-- **Daily reminder:** tap **🔔 Daily reminder** in the footer, allow notifications and pick a time (default 20:00). If you haven't squeezed all six P's by then, you get a nudge listing what's left (and which P has been quiet longest). It never fires while you're looking at the app, at most once a day, and not at all if you're done. See [Reminder limits](#reminder-limits).
+- **Daily reminder:** tap **🔔 Daily reminder** in the footer, allow notifications and pick a time (default 20:00). If you haven't squeezed all six P's by then, you get a nudge listing what's left (and which P has been quiet longest), ending with "Before you reach for YouTube: one 10-minute squeeze." It never fires while you're looking at the app, at most once a day, and not at all if you're done. See [Reminder limits](#reminder-limits).
 
 ## Reminder limits
 
@@ -88,7 +104,7 @@ The service worker serves cached files first and refreshes them in the backgroun
 
 ## Tests
 
-End-to-end tests drive the real app in headless Chromium (about 25 seconds, 177 checks):
+End-to-end tests drive the real app in headless Chromium (about 40 seconds, 244 checks):
 
 ```
 cd tests
@@ -97,7 +113,7 @@ npx playwright-core install chromium   # once
 npm test
 ```
 
-They cover saved data surviving a load, the sixth P and migrating old data, the to-do list, the nudges, the backup reminder and undo-import flow, the Wild Card, the install button, and the daily reminder (including a real service-worker wake-up). See [`tests/README.md`](tests/README.md).
+They cover saved data surviving a load, the sixth P and migrating old data, the to-do list, the nudges, projects, squeeze sessions, evening mode and the first move, the backup reminder and undo-import flow, the Wild Card, the install button, and the daily reminder (including a real service-worker wake-up). See [`tests/README.md`](tests/README.md).
 
 ## Data and privacy
 

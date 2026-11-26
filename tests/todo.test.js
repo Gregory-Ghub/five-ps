@@ -26,7 +26,8 @@ const TODAY = '2026-03-10', TOMORROW = '2026-03-11';
     await page.goto(URL);
     return { ctx, page, errs };
   }
-  const items = page => page.locator('#todo .hitem');
+  const items = page => page.locator('#todo .hitem.over');
+  const todays = page => page.locator('#todo .hitem.tday');
   const entry = (page, id) => page.evaluate(id => state.entries.find(e => e.id === id), id);
   const onDay = (page, d) => page.evaluate(d => state.entries.filter(e => e.date === d).map(e => e.text), d);
 
@@ -38,14 +39,19 @@ const TODAY = '2026-03-10', TOMORROW = '2026-03-11';
   check('header shows the count', (await page.locator('#todo h2').innerText()).includes('3 planned earlier'));
   check('items show how long ago they were planned', (await items(page).first().innerText()).includes('5 days ago'), await items(page).first().innerText());
 
-  // add one to tomorrow
+  check('today\'s plan is listed separately, with a Start button', (await todays(page).count()) === 1 && (await todays(page).first().innerText()).includes('Call an old friend') && await todays(page).first().locator('[data-fentry]').count() === 1);
+  check('catch-up items have a Start button too', (await items(page).first().locator('[data-fentry]').count()) === 1);
+
+  // add one to today (catching up happens today)
+  check('the button says Today', (await items(page).first().locator('[data-todoadd]').innerText()).includes('Today'));
   await items(page).first().locator('[data-todoadd]').click();
-  check('+ Tomorrow copies it into tomorrow\'s plan', (await onDay(page, TOMORROW)).includes('Send the invoice'));
+  check('+ Today copies it into today\'s plan', (await onDay(page, TODAY)).includes('Send the invoice'));
+  check('...and it shows in the Today list', (await todays(page).allInnerTexts()).join().includes('Send the invoice'));
   const orig = await entry(page, 'old');
-  check('the original stays in history as not done (stats stay honest)', orig.done === false && orig.carried === TOMORROW, JSON.stringify(orig));
+  check('the original stays in history as not done (stats stay honest)', orig.done === false && orig.carried === TODAY, JSON.stringify(orig));
   check('it leaves the to-do list', (await items(page).count()) === 2);
   check('a confirmation with a link to that day is shown', (await page.locator('.todonote').innerText()).includes('Send the invoice') && await page.locator('.todonote a[data-date]').count() === 1);
-  const copy = (await page.evaluate(() => state.entries.filter(e => e.date === '2026-03-11' && e.text === 'Send the invoice')))[0];
+  const copy = (await page.evaluate(() => state.entries.filter(e => e.date === '2026-03-10' && e.text === 'Send the invoice' && e.from)))[0];
   check('the copy is a planned (not done) entry for the same P', copy.done === false && copy.p === 'payday' && copy.planned === true);
 
   // history keeps the trail
@@ -54,7 +60,7 @@ const TODAY = '2026-03-10', TOMORROW = '2026-03-11';
   // no duplicate plans
   await page.evaluate(() => { state.entries.push({ id: 'dup', date: '2026-03-06', p: 'payday', text: 'Send the invoice', done: false, planned: true }); render(); });
   await items(page).filter({ hasText: '6 Mar' }).locator('[data-todoadd]').click().catch(async () => { await items(page).first().locator('[data-todoadd]').click(); });
-  check('adding an identical task does not create a second plan', (await page.evaluate(() => state.entries.filter(e => e.date === '2026-03-11' && e.text === 'Send the invoice').length)) === 1);
+  check('adding an identical task does not create a second plan', (await page.evaluate(() => state.entries.filter(e => e.date === '2026-03-10' && e.text === 'Send the invoice' && !isDone(e)).length)) === 1);
 
   // did it today
   const before = await page.locator('.score').innerText();
@@ -64,16 +70,16 @@ const TODAY = '2026-03-10', TOMORROW = '2026-03-11';
 
   // remove
   await page.evaluate(() => { state.entries.push({ id: 'junk', date: '2026-03-04', p: 'play', text: 'Junk idea', done: false, planned: true }); render(); });
-  const tomorrowBefore = (await onDay(page, TOMORROW)).length;
+  const todayBefore = (await onDay(page, TODAY)).length;
   await items(page).filter({ hasText: 'Junk idea' }).locator('[data-tododrop]').click();
-  check('✕ removes it from the list without planning it anywhere', (await items(page).filter({ hasText: 'Junk idea' }).count()) === 0 && (await onDay(page, TOMORROW)).length === tomorrowBefore);
+  check('✕ removes it from the list without planning it anywhere', (await items(page).filter({ hasText: 'Junk idea' }).count()) === 0 && (await onDay(page, TODAY)).length === todayBefore);
   check('persists across a reload', await (async () => { await page.reload(); return (await entry(page, 'junk')).carried === 'removed'; })());
 
   // add all
   const left = await items(page).count();
   await page.click('[data-todoall]');
-  check('Add all moves everything to tomorrow', (await items(page).count()) === 0 && (await page.locator('#todo').innerText()).includes('Nothing is waiting'));
-  check('tomorrow\'s plan has the added items', (await onDay(page, TOMORROW)).includes('Play a board game'));
+  check('Add all moves everything to today', (await items(page).count()) === 0 && (await page.locator('#todo').innerText()).includes('Nothing is waiting'));
+  check('today\'s plan has the added items', (await onDay(page, TODAY)).includes('Play a board game'));
   check('no page errors', errs.length === 0, errs.join('|'));
   await ctx.close();
 

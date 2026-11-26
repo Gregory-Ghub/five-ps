@@ -195,6 +195,67 @@
   @keyframes splash { 0% { opacity: 1; transform: translate(0,0) scale(.4); } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.1); } }
 
   @media (max-width: 720px) { .hero, .panels { grid-template-columns: 1fr; } }
+
+  /* ---------- quiet P's: impossible to miss ---------- */
+  .banner.nudge { border: 2px solid var(--c, #a855f7); background: linear-gradient(120deg, color-mix(in srgb, var(--c, #a855f7) 30%, #231d2b), #231d2b); padding: 14px 16px; font-size: 1.02rem; animation: fadeup .6s ease both, glow 2.4s ease-in-out infinite; }
+  .banner.nudge.urgent { --c: #e63946; }
+  .banner.nudge .nbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .banner.nudge .nbtns button { margin: 0; }
+  .banner.nudge button[data-nudgefocus] { background: var(--c, #a855f7); color: #111; border-color: transparent; }
+  .banner.nudge button[data-nudgeclose] { background: none; border: 1px solid var(--line); color: var(--muted); padding: 4px 10px; border-radius: 8px; }
+  .pcard.quiet { border-color: var(--c); box-shadow: 0 0 0 2px var(--c), 0 0 22px -4px var(--c); animation: glowc 2.4s ease-in-out infinite; }
+  .qbadge { font-size: .75rem; font-weight: 800; color: #111; background: var(--c); border-radius: 999px; padding: 2px 8px; margin-left: 6px; letter-spacing: .02em; }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 26px -4px var(--c, #a855f7); } }
+  @keyframes glowc { 0%,100% { box-shadow: 0 0 0 2px var(--c), 0 0 10px -6px var(--c); } 50% { box-shadow: 0 0 0 2px var(--c), 0 0 26px -2px var(--c); } }
+
+  /* ---------- to-do, quick add, projects ---------- */
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+  .quick input, .proj input, .eve input, .newproj input { flex: 1; min-width: 160px; background: var(--bg); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 7px 9px; font: inherit; }
+  select { background: var(--bg); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 6px 8px; font: inherit; color-scheme: dark; }
+  .quick button[type=submit], .newproj button, .proj form button { background: var(--orange); color: #111; border-color: transparent; font-weight: 700; }
+  .subh { margin: 12px 0 4px; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  button.go { background: var(--orange); color: #111; border-color: transparent; font-weight: 700; }
+  .pushed { color: #ffb4b4; font-weight: 700; }
+  .stuck { font-size: .85rem; color: var(--muted); width: 100%; padding-left: 17px; }
+  .firstmove { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: linear-gradient(120deg, #4a3b14, var(--card2)); border: 1px solid #ffd23f66; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+  .firstmove .ht { flex: 1; min-width: 160px; }
+  .proj { background: var(--card2); border-left: 4px solid var(--c); border-radius: 12px; padding: 10px 12px; margin-top: 10px; }
+  .projhead { display: flex; align-items: center; gap: 8px; }
+  .projhead b { flex: 1; color: var(--c); }
+  .projhead small { color: var(--muted); }
+  .projhead button { background: none; border: none; color: var(--muted); padding: 0 6px; }
+  .proj .bar { margin: 6px 0 8px; }
+  .proj .next { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .proj .next .ht { flex: 1; min-width: 140px; }
+  .proj form { display: flex; gap: 6px; margin-top: 8px; }
+  .proj details summary { cursor: pointer; color: var(--muted); font-size: .85rem; margin-top: 6px; }
+  .proj .steps { list-style: none; margin: 4px 0 0; padding: 0; }
+  .proj .steps li { display: flex; gap: 8px; align-items: center; padding: 3px 0; font-size: .9rem; }
+  .proj .steps li.sd span { text-decoration: line-through; color: var(--muted); }
+  .proj .steps li span { flex: 1; }
+  .proj .steps button { background: none; border: none; color: var(--muted); padding: 0 6px; }
+  .newproj { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* ---------- evening ---------- */
+  .eve { background: linear-gradient(160deg, #1c2346, #231d2b 70%); border-color: #3d4a8a; }
+  .eve h2 small { color: var(--muted); font-weight: 400; }
+  .evemsg { font-family: Georgia, serif; font-size: 1.08rem; margin: 2px 0 10px; }
+  .evewon { color: #8fe3a8; font-weight: 700; margin-bottom: 8px; }
+  .eve form { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+
+  /* ---------- focus session ---------- */
+  #focus { position: fixed; inset: 0; z-index: 40; background: radial-gradient(circle at 50% 30%, #241c30 0%, #0c080f 75%); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+  .fbox { max-width: 460px; width: 100%; text-align: center; }
+  .fk { color: var(--c); font-weight: 800; letter-spacing: .08em; }
+  .ft { font-family: Georgia, serif; font-size: 1.3rem; margin: 8px 0 14px; overflow-wrap: anywhere; }
+  .fring { width: min(62vw, 240px); display: block; margin: 0 auto; }
+  .ftime { font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: -4px; }
+  .fmsg { color: var(--muted); margin: 10px 0 14px; min-height: 1.4em; }
+  .fbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .fbtns button { padding: 10px 16px; }
+  .fbtns button.big { font-size: 1.05rem; }
+  .fbtns small { display: block; font-size: .75rem; opacity: .75; font-weight: 400; }
+  #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 45; background: var(--card2); border: 1px solid var(--orange); border-radius: 12px; padding: 10px 16px; max-width: calc(100vw - 32px); box-shadow: 0 8px 30px #0008; animation: fadeup .4s ease both; }
 </style>
 </head>
 <body>
@@ -206,7 +267,6 @@
     </div>
     <div class="stats">
       <div class="stat"><b id="streak">0</b><small>🔥 streak</small></div>
-      <div class="stat" title="Earn one for every 7-day streak (max 2). A shield protects your streak when you miss a day."><b id="shields">0</b><small>🛡️ shields</small></div>
       <div class="stat"><b id="best">0</b><small>🏆 best</small></div>
       <div class="stat"><b id="total">0</b><small>🧃 squeezed days</small></div>
     </div>
@@ -221,6 +281,7 @@
   <div class="banner" id="banner" hidden></div>
   <div class="banner warn" id="backupBanner" hidden></div>
   <div class="banner nudge" id="nudge" hidden></div>
+  <section class="panel wide eve" id="evening" hidden></section>
   <div class="datebar">
     <button id="prev" title="Previous day">◀</button>
     <div class="date" id="dateLabel"></div>
@@ -234,6 +295,7 @@
   <div class="modehint" id="modeHint"></div>
 
   <section class="panel wide" id="todo"></section>
+  <section class="panel wide" id="projects"></section>
 
   <section class="hero">
     <div>
@@ -307,6 +369,8 @@
     <button id="install" hidden>📲 Install app</button>
     <button id="remind">🔔 Daily reminder: off</button>
     <input type="time" id="remindTime" value="20:00" hidden aria-label="Reminder time">
+    <button id="eveBtn">🌙 Evening mode: on</button>
+    <input type="time" id="eveTime" value="19:00" aria-label="Evening mode starts at">
     <span class="tag" id="backupInfo"></span>
   </footer>
 </div>
@@ -320,6 +384,8 @@
   <p id="wise"></p>
   <button id="closeCele">Keep the juice flowing</button>
 </div>
+<div id="focus" role="dialog" aria-label="Squeeze session" hidden></div>
+<div id="toast" role="status" hidden></div>
 
 <script>
 const PS = [
@@ -365,9 +431,17 @@ function validEntry(e) {
 }
 function plainObj(o) { return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }
 function validDate(d) { return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(parse(d)); } // a function declaration: load() runs before later consts exist
+function validProjects(a) {
+  if (!Array.isArray(a)) return [];
+  return a.filter(p => p && typeof p === 'object' && typeof p.id === 'string' && typeof p.name === 'string' && PS.some(x => x.id === p.p))
+    .map(p => ({ ...p, steps: Array.isArray(p.steps) ? p.steps.filter(s => s && typeof s.id === 'string' && typeof s.text === 'string') : [] }));
+}
 function sanitize(s) {
   // passionFrom: the first day the 6th P existed. Earlier days stay "full" with the original five.
-  return { entries: s.entries.filter(validEntry), wild: plainObj(s.wild), reviews: plainObj(s.reviews), passionFrom: validDate(s.passionFrom) ? s.passionFrom : todayStr() };
+  // projects: multi-step goals. focus: minutes of squeeze sessions per day. evenings: days the evening was won.
+  // firstMove: date -> the first thing to do that day, chosen the evening before.
+  return { entries: s.entries.filter(validEntry), wild: plainObj(s.wild), reviews: plainObj(s.reviews), passionFrom: validDate(s.passionFrom) ? s.passionFrom : todayStr(),
+    projects: validProjects(s.projects), focus: plainObj(s.focus), evenings: plainObj(s.evenings), firstMove: plainObj(s.firstMove) };
 }
 function load() {
   try {
@@ -379,7 +453,7 @@ function load() {
       return clean;
     }
   } catch (e) { console.error('6 P\'s: could not load saved data', e); }
-  return { entries: [], wild: {}, reviews: {}, passionFrom: todayStr() };
+  return { entries: [], wild: {}, reviews: {}, passionFrom: todayStr(), projects: [], focus: {}, evenings: {}, firstMove: {} };
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} try { syncSw(); } catch (e) {} }
 
@@ -402,28 +476,22 @@ const dayFull = d => fullOn(hitsByDate(), d);
 const getMode = () => current > todayStr() ? 'plan' : (modeOverride || 'done');
 function goTo(date) { current = date; modeOverride = null; todoNote = ''; render(); }
 
-// Streak engine. Every 7 fully squeezed days in a row earns a shield (max 2).
-// A missed day spends a shield instead of resetting the streak ("never miss twice").
+// Streak engine: fully squeezed days in a row. A missed day resets it (today doesn't count against you until it's over).
 function streakEngine(m) {
   const today = todayStr();
   const dates = Object.keys(m).filter(d => d <= today).sort();
-  const res = { streak: 0, best: 0, total: 0, shields: 0, shielded: new Set(), yesterdayStatus: null };
+  const res = { streak: 0, best: 0, total: 0 };
   if (!dates.length) return res;
-  let streak = 0, shields = 0;
+  let streak = 0;
   for (let d = parse(dates[0]); fmt(d) <= today; d = addDays(d, 1)) {
-    const ds = fmt(d), full = fullOn(m, ds);
-    if (full) {
-      streak++; res.total++; res.best = Math.max(res.best, streak);
-      if (streak % 7 === 0 && shields < 2) shields++;
-    } else if (ds !== today) {
-      if (streak > 0 && shields > 0) { shields--; res.shielded.add(ds); }
-      else streak = 0;
-    }
+    const ds = fmt(d);
+    if (fullOn(m, ds)) { streak++; res.total++; res.best = Math.max(res.best, streak); }
+    else if (ds !== today) streak = 0;
   }
-  res.streak = streak; res.shields = shields;
+  res.streak = streak;
   return res;
 }
-function stats(m) { const e = streakEngine(m); return { streak: e.streak, best: e.best, total: e.total, shields: e.shields }; }
+function stats(m) { return streakEngine(m); }
 
 // ---------- SVG builders ----------
 function orangeSvg(done, planned, date) {
@@ -463,7 +531,6 @@ function glassSvg(done) {
 }
 const HEAT_SHADES = ['var(--empty)', '#5a4a3a', '#7a5430', '#a06a24', '#c27a1f', '#f09a14'];
 function heatSvg(m) {
-  const shielded = streakEngine(m).shielded;
   const weeks = 26, cell = 14, gap = 3;
   const today = parse(todayStr());
   const first = addDays(today, -today.getDay() - (weeks - 1) * 7); // Sunday of first week
@@ -473,10 +540,9 @@ function heatSvg(m) {
     const d = addDays(first, w * 7 + dow);
     if (d > today) continue;
     const s = fmt(d), n = countOn(m, s);
-    const full = isFullSet(s, m[s]), isShield = !full && shielded.has(s);
-    const fill = full ? 'url(#gold)' : isShield ? '#2f5fb3' : shades[Math.min(n, shades.length - 1)];
+    const fill = isFullSet(s, m[s]) ? 'url(#gold)' : shades[Math.min(n, shades.length - 1)];
     const sel = s === current ? ' stroke="#fff" stroke-width="2"' : '';
-    out += `<rect data-date="${s}" x="${w * (cell + gap)}" y="${dow * (cell + gap)}" width="${cell}" height="${cell}" rx="3" fill="${fill}"${sel}><title>${s}: ${n}/${dayTotal(s)}${isShield ? ' \ud83d\udee1\ufe0f shield used' : ''}</title></rect>`;
+    out += `<rect data-date="${s}" x="${w * (cell + gap)}" y="${dow * (cell + gap)}" width="${cell}" height="${cell}" rx="3" fill="${fill}"${sel}><title>${s}: ${n}/${dayTotal(s)}</title></rect>`;
   }
   const W = weeks * (cell + gap), H = 7 * (cell + gap);
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
@@ -597,7 +663,7 @@ const dayLabel = ds => parse(ds).toLocaleDateString(undefined, { weekday: 'short
 
 function itemHtml(e, today, showDate) {
   const p = PS.find(x => x.id === e.p), st = statusOf(e, today), meta = STATUS[st];
-  const again = st === 'missed' && e.carried && e.carried !== 'removed' ? ` → re-planned ${dayLabel(e.carried)}` : '';
+  const again = st !== 'missed' || !e.carried || e.carried === 'removed' ? '' : e.carried === 'project' ? ' → turned into a project' : validDate(e.carried) ? ` → re-planned ${dayLabel(e.carried)}` : '';
   const acts = (st === 'missed' || st === 'pending' ? `<button data-hdone="${e.id}">✔ Done</button>` : '')
              + (st === 'missed' ? `<button data-hmove="${e.id}">→ Today</button>` : '');
   return `<li class="hitem ${st}" style="--c:${p.color}"><span class="dot"></span>
@@ -797,7 +863,7 @@ function setTab(t) {
   render(); window.scrollTo(0, 0);
 }
 
-// ---------- banner: streak shield saves, and the "never miss twice" nudge ----------
+// ---------- banner: the "never miss twice" nudge ----------
 function renderBanner(m) {
   const el = $('banner'), today = todayStr();
   let dismissed = null;
@@ -805,16 +871,9 @@ function renderBanner(m) {
   if (dismissed === today) { el.hidden = true; return; }
   const eng = streakEngine(m), yest = fmt(addDays(parse(today), -1));
   const hasPast = Object.keys(m).some(d => d < yest);
-  let msg = null, warn = false;
-  if (eng.shielded.has(yest)) {
-    msg = `🛡️ <b>Your shield saved your streak yesterday.</b> It’s still alive at ${eng.streak}. Squeeze today to keep it. You have ${eng.shields} shield${eng.shields === 1 ? '' : 's'} left.`;
-  } else if (hasPast && !fullOn(m, yest) && !fullOn(m, today) && eng.total > 0) {
-    msg = `🍊 <b>Yesterday slipped. That’s fine.</b> The rule is never miss twice: one squeezed day today and you’re back on track.`;
-    warn = true;
-  }
-  if (!msg) { el.hidden = true; return; }
-  el.hidden = false; el.classList.toggle('warn', warn);
-  el.innerHTML = `<span>${msg}</span><button data-bannerclose="1" title="Dismiss">✕</button>`;
+  if (!(hasPast && !fullOn(m, yest) && !fullOn(m, today) && eng.total > 0)) { el.hidden = true; return; }
+  el.hidden = false; el.classList.add('warn');
+  el.innerHTML = `<span>🍊 <b>Yesterday slipped. That’s fine.</b> The rule is never miss twice: one squeezed day today and you’re back on track.</span><button data-bannerclose="1" title="Dismiss">✕</button>`;
 }
 
 // ---------- backups: data lives only in this browser, so nudge the user to export ----------
@@ -883,7 +942,7 @@ function render() {
     : 'Adding things you already did. Switch to "Plan it" to line up tasks.';
 
   const st = stats(m);
-  $('streak').textContent = st.streak; $('best').textContent = st.best; $('total').textContent = st.total; $('shields').textContent = st.shields;
+  $('streak').textContent = st.streak; $('best').textContent = st.best; $('total').textContent = st.total;
   renderBanner(m); renderBackup();
 
   $('orangeSvg').innerHTML = orangeSvg(done, planned, current);
@@ -899,19 +958,23 @@ function render() {
   document.querySelectorAll('.pcard input').forEach(i => typed[i.dataset.p] = i.value);
   const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.p : null;
 
-  $('cards').innerHTML = PS.map(p => {
+  // on today, P's that have gone quiet glow and move to the front, so the nudge is where you log
+  const quiet = current === today ? Object.fromEntries(neglected().map(x => [x.p.id, x.days])) : {};
+  const order = [...PS].sort((a, b) => (quiet[b.id] || 0) - (quiet[a.id] || 0));
+  $('cards').innerHTML = order.map(p => {
     const list = state.entries.filter(e => e.date === current && e.p === p.id);
     const doneN = list.filter(isDone).length, planN = list.length - doneN;
     const idea = ideaAt(p.id);
     const ph = mode === 'plan' ? 'What will you do?' : 'What did you do?';
-    return `<div class="pcard ${doneN ? 'done' : ''}" style="--c:${p.color}">
-      <h3><span>${p.emoji} ${p.name}${planN ? `<small>${planN} planned</small>` : ''}</span><span>${doneN ? '✓' : ''}</span></h3>
+    const q = quiet[p.id] && !doneN ? quiet[p.id] : 0;
+    return `<div class="pcard ${doneN ? 'done' : ''} ${q ? 'quiet' : ''}" style="--c:${p.color}" data-card="${p.id}">
+      <h3><span>${p.emoji} ${p.name}${q ? `<span class="qbadge">QUIET ${q} DAYS</span>` : ''}${planN ? `<small>${planN} planned</small>` : ''}</span><span>${doneN ? '✓' : ''}</span></h3>
       <div class="blurb">${p.blurb}</div>
       <form data-p="${p.id}"><input data-p="${p.id}" placeholder="${ph}" maxlength="140" value="${esc(typed[p.id] || '')}"><button>${mode === 'plan' ? 'Plan' : 'Add'}</button></form>
       <ul class="entries">${list.map(e => {
         const dn = isDone(e);
         return `<li class="${dn ? 'isdone' : 'planned'} ${future ? 'future' : ''}" data-toggle="${e.id}" title="${future ? '' : dn ? 'Tap to mark as not done' : 'Tap to mark done'}">
-          <span class="chk">${dn ? '●' : '○'}</span><span class="txt">${esc(e.text)}</span><button data-del="${e.id}" title="Delete">✕</button></li>`;
+          <span class="chk">${dn ? '●' : '○'}</span><span class="txt">${esc(e.text)}</span>${!dn && current === today ? `<button data-fentry="${e.id}" title="Start a squeeze session on this">▶</button>` : ''}<button data-del="${e.id}" title="Delete">✕</button></li>`;
       }).join('')}</ul>
       <div class="idea">💡 ${esc(idea)} · <a data-idea="${p.id}">another</a> · <a data-use="${p.id}">use it</a></div>
     </div>`;
@@ -919,11 +982,12 @@ function render() {
   if (focused) { const el = document.querySelector(`.pcard input[data-p="${focused}"]`); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
 
   $('heat').innerHTML = heatSvg(m);
-  $('heatLegend').innerHTML = 'Less ' + HEAT_SHADES.map(c => `<i style="background:${c}"></i>`).join('') + '<i style="background:linear-gradient(135deg,#ffe066,#ff9f1c)"></i> Fully squeezed <i style="background:#2f5fb3"></i> Shield used';
+  $('heatLegend').innerHTML = 'Less ' + HEAT_SHADES.map(c => `<i style="background:${c}"></i>`).join('') + '<i style="background:linear-gradient(135deg,#ffe066,#ff9f1c)"></i> Fully squeezed';
   const r = radarSvg(m);
   $('radar').innerHTML = r.svg; $('radarNote').textContent = r.note;
   renderWild(m);
-  renderTodo(); renderNudge();
+  keepTyped(() => { renderTodo(); renderProjects(); renderEvening(); });
+  renderNudge(); updateAppBadge();
   if (tab === 'progress') {
     renderHistory(); renderReview();
     const win = windowEntries(), missed = win.filter(e => !isDone(e) && e.date <= todayStr()).length;
@@ -1122,6 +1186,7 @@ function closeCelebration() { $('celebrate').classList.remove('show'); $('muteCe
 
 // ---------- events ----------
 document.addEventListener('submit', ev => {
+  if (extraSubmit(ev)) return;
   const f = ev.target.closest('form[data-p]'); if (!f) return;
   ev.preventDefault();
   const input = f.querySelector('input'), text = input.value.trim();
@@ -1157,8 +1222,8 @@ document.addEventListener('click', ev => {
   if (t.dataset.hview) { hist.view = t.dataset.hview; render(); return; }
   if (t.dataset.bannerclose) { try { localStorage.setItem('fivePs.banner', todayStr()); } catch (e) {} $('banner').hidden = true; return; }
   if (t.dataset.csv) { downloadCsv(); return; }
-  if (todoClick(t)) return;
-  if (t.dataset.nudgeclose) { lsSet('fivePs.nudge', todayStr()); renderNudge(); return; }
+  if (todoClick(t) || extraClick(t)) return;
+  if (t.dataset.nudgeclose) { lsSet('fivePs.nudge', String(Date.now() + NUDGE_SNOOZE)); renderNudge(); return; }
   if (t.dataset.nudgeuse) {
     const id = t.dataset.nudgeuse;
     tab = 'today'; current = todayStr(); modeOverride = null; render(); window.scrollTo(0, 0);
@@ -1263,17 +1328,19 @@ document.addEventListener('toggle', ev => {
   try { localStorage.setItem('fivePs.folds', JSON.stringify(folds)); } catch (e) {}
 }, true);
 
-// ---------- to-do: things planned on earlier days that never got done ----------
+// ---------- to-do: today's plan, plus everything from earlier days that never got done ----------
 let todoAll = false, todoNote = '';
 const TODO_SHOWN = 5;
+const P = id => PS.find(x => x.id === id);
+const pOpts = sel => PS.map(p => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${p.emoji} ${p.name}</option>`).join('');
 const overdue = () => {
   const today = todayStr();
   return state.entries.filter(e => !isDone(e) && e.date < today && !e.carried).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 };
 const tomorrowStr = () => fmt(addDays(parse(todayStr()), 1));
-// while you're looking at a future day, items go there; otherwise they go to tomorrow
-const planTarget = () => (current > todayStr() ? current : tomorrowStr());
-const targetLabel = d => (d === tomorrowStr() ? 'Tomorrow' : dayLabel(d));
+// catching up happens today; while you're looking at a future day, items go to that day
+const planTarget = () => (current > todayStr() ? current : todayStr());
+const targetLabel = d => (d === todayStr() ? 'Today' : d === tomorrowStr() ? 'Tomorrow' : dayLabel(d));
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 // copy (not move) so history still shows the original as planned-but-missed; the original is marked as carried
 function carry(e, date, done) {
@@ -1281,19 +1348,51 @@ function carry(e, date, done) {
   if (!done && state.entries.some(x => x.date === date && x.p === e.p && x.text === e.text && !isDone(x))) return; // already planned there
   state.entries.push({ id: newId(), date, p: e.p, text: e.text, done, planned: !done, from: e.id });
 }
+// how many days this task has been planned and missed, following the chain of carries back to the first plan
+function missedCount(e, byId) {
+  let n = 1, cur = e;
+  const seen = new Set([e.id]);
+  while (cur.from && byId[cur.from] && !seen.has(cur.from)) { seen.add(cur.from); cur = byId[cur.from]; n++; }
+  return n;
+}
+const validFm = fm => !!fm && typeof fm === 'object' && typeof fm.text === 'string' && !!P(fm.p);
+// keep half-typed text in the to-do, project and evening inputs when the page re-renders
+function keepTyped(fn) {
+  const vals = {}, a = document.activeElement, foc = a && a.dataset ? a.dataset.keep : null;
+  document.querySelectorAll('[data-keep]').forEach(i => { vals[i.dataset.keep] = i.value; });
+  fn();
+  document.querySelectorAll('[data-keep]').forEach(i => { const v = vals[i.dataset.keep]; if (v) i.value = v; });
+  if (foc) { const el = document.querySelector(`[data-keep="${foc}"]`); if (el) el.focus(); }
+}
 function renderTodo() {
   const list = overdue(), today = todayStr(), target = planTarget(), label = targetLabel(target);
+  const byId = Object.fromEntries(state.entries.map(e => [e.id, e]));
+  const todays = state.entries.filter(e => e.date === today && !isDone(e));
   const shown = todoAll ? list : list.slice(0, TODO_SHOWN);
+  const doneToday = hitsByDate()[today] || new Set();
+  const suggestP = (neglected().find(x => !doneToday.has(x.p.id)) || {}).p || PS.find(p => !doneToday.has(p.id)) || PS[0];
   let html = `<h2>📋 To-do <small>· ${list.length ? `${list.length} planned earlier, not done` : 'all caught up'}</small></h2>`;
-  if (!list.length) html += `<div class="tag">Nothing is waiting from earlier days. 🎉</div>`;
+  const fm = state.firstMove[today];
+  if (validFm(fm) && !fm.done) html += `<div class="firstmove"><span class="ht">⭐ <b>Your first move today:</b> ${P(fm.p).emoji} ${esc(fm.text)}</span>
+    <button class="go" data-ffirst="1">▶ Start</button><button data-fmdone="1">✔ Done</button></div>`;
+  html += `<form class="quick" data-quick="1"><select data-keep="qP" aria-label="Which P">${pOpts(suggestP.id)}</select>
+    <input data-keep="q" maxlength="140" placeholder="Something you said you’d do…" aria-label="New task"><button type="submit">+ ${esc(label)}</button></form>`;
+
+  if (todays.length) {
+    html += `<div class="subh">Today · ${todays.length} to do</div><ul class="hlist">${todays.map(e => `<li class="hitem tday" style="--c:${P(e.p).color}"><span class="dot"></span>
+      <span class="ht">${P(e.p).emoji} ${esc(e.text)}</span><button class="go" data-fentry="${e.id}">▶ Start</button><button data-todotick="${e.id}">✔ Done</button></li>`).join('')}</ul>`;
+  }
+
+  if (!list.length) html += `<div class="tag" style="margin-top:8px">Nothing is waiting from earlier days. 🎉</div>`;
   else {
-    html += `<div class="todohead"><span class="tag">Pick what to add to your plan for ${esc(label.toLowerCase() === 'tomorrow' ? 'tomorrow' : label)}.</span>
+    html += `<div class="todohead subh"><span>Catch up · ${list.length} from earlier days</span>
       <button data-todoall="1">+ Add all to ${esc(label)}</button></div>
       <ul class="hlist">${shown.map(e => {
-        const p = PS.find(x => x.id === e.p), age = daysBetween(e.date, today);
-        return `<li class="hitem" style="--c:${p.color}"><span class="dot"></span><span class="ht">${p.emoji} ${esc(e.text)}</span>
-          <span class="hs">${esc(dayLabel(e.date))} · ${age} day${age === 1 ? '' : 's'} ago</span>
-          <button data-todoadd="${e.id}">+ ${esc(label)}</button><button data-tododone="${e.id}">✔ Did it today</button><button data-tododrop="${e.id}" title="Remove from this list">✕</button></li>`;
+        const p = P(e.p), age = daysBetween(e.date, today), n = missedCount(e, byId);
+        return `<li class="hitem over" style="--c:${p.color}"><span class="dot"></span><span class="ht">${p.emoji} ${esc(e.text)}</span>
+          <span class="hs">${n >= 2 ? `<span class="pushed">🔁 missed ${n}×</span> · ` : ''}${esc(dayLabel(e.date))} · ${age} day${age === 1 ? '' : 's'} ago</span>
+          <button class="go" data-fentry="${e.id}">▶ Start</button><button data-todoadd="${e.id}">+ ${esc(label)}</button><button data-tododone="${e.id}">✔ Did it today</button><button data-tododrop="${e.id}" title="Remove from this list">✕</button>
+          ${n >= 3 ? `<span class="stuck">Stuck? It’s probably too big. <button data-todoproj="${e.id}">📁 Break it into steps</button> or let it go with ✕.</span>` : ''}</li>`;
       }).join('')}</ul>`;
     if (list.length > TODO_SHOWN) html += `<button data-todomore="1" style="margin-top:8px">${todoAll ? 'Show fewer' : `Show all ${list.length}`}</button>`;
   }
@@ -1325,16 +1424,321 @@ function todoClick(t) {
     if (!before && dayFull(today)) celebrate();
     return true;
   }
+  if (t.dataset.todotick) {
+    const e = find(t.dataset.todotick); if (!e) return true;
+    const before = dayFull(today);
+    e.done = true; save(); render();
+    if (!before && dayFull(today)) celebrate(); else toast(`✔ ${e.text}. You said you would, and you did.`);
+    return true;
+  }
   if (t.dataset.tododrop) {
     const e = find(t.dataset.tododrop); if (!e) return true;
     e.carried = 'removed'; todoNote = `Removed “${esc(e.text)}” from the list.`;
     save(); render(); return true;
   }
+  if (t.dataset.todoproj) {
+    const e = find(t.dataset.todoproj); if (!e) return true;
+    const pr = { id: newId(), name: e.text.slice(0, 80), p: e.p, steps: [], created: today };
+    state.projects.unshift(pr); e.carried = 'project';
+    todoNote = `“${esc(e.text)}” is now a project. Add the first small step below.`;
+    save(); render();
+    const inp = document.querySelector(`[data-keep="st-${pr.id}"]`);
+    if (inp) { inp.scrollIntoView({ block: 'center' }); inp.focus(); }
+    return true;
+  }
   return false;
 }
 
-// ---------- nudges: encouragement when a P has gone quiet ----------
-const NUDGE_DAYS = 3;
+// ---------- projects: bigger things, finished one small step at a time ----------
+const openProj = new Set();
+function renderProjects() {
+  const el = $('projects'), active = state.projects.filter(p => !p.done), finished = state.projects.filter(p => p.done);
+  let html = `<h2>📁 Projects <small>· ${active.length ? `${active.length} on the go` : 'big things, one small step at a time'}</small></h2>
+    <form class="newproj" data-newproj="1"><select data-keep="npP" aria-label="Which P">${pOpts('payday')}</select>
+    <input data-keep="np" maxlength="80" placeholder="A project you keep meaning to finish" aria-label="New project"><button type="submit">+ Project</button></form>`;
+  html += active.map(pr => {
+    const p = P(pr.p), n = pr.steps.filter(s => s.done).length, next = pr.steps.find(s => !s.done);
+    return `<div class="proj" style="--c:${p.color}" data-proj="${pr.id}">
+      <div class="projhead"><b>${p.emoji} ${esc(pr.name)}</b><small>${n}/${pr.steps.length} step${pr.steps.length === 1 ? '' : 's'}</small>
+        <button data-projfinish="${pr.id}" title="Mark the whole project finished">🏁</button><button data-projdel="${pr.id}" title="Delete project">✕</button></div>
+      <div class="bar"><i style="width:${pr.steps.length ? n / pr.steps.length * 100 : 0}%"></i></div>
+      ${next ? `<div class="next"><span class="ht">Next: <b>${esc(next.text)}</b></span><button class="go" data-fstep="${pr.id}:${next.id}">▶ Start</button><button data-stepdone="${pr.id}:${next.id}">✔ Done</button></div>`
+             : `<div class="tag">What’s the very first step? Make it small enough to do in 10 minutes.</div>`}
+      ${pr.steps.length ? `<details data-projsteps="${pr.id}"${openProj.has(pr.id) ? ' open' : ''}><summary>All steps</summary><ul class="steps">${pr.steps.map(s =>
+        `<li class="${s.done ? 'sd' : ''}"><span>${s.done ? '✔' : '○'} ${esc(s.text)}</span><button data-stepdel="${pr.id}:${s.id}" title="Remove step">✕</button></li>`).join('')}</ul></details>` : ''}
+      <form data-stepadd="${pr.id}"><input data-keep="st-${pr.id}" maxlength="120" placeholder="Add a step: small and concrete" aria-label="New step"><button type="submit">+ Step</button></form>
+    </div>`;
+  }).join('');
+  if (finished.length) html += `<div class="tag" style="margin-top:10px">🏁 Finished: ${finished.map(p => `${P(p.p).emoji} ${esc(p.name)}`).join(' · ')}</div>`;
+  el.innerHTML = html;
+}
+document.addEventListener('toggle', ev => {
+  const d = ev.target;
+  if (d.dataset && d.dataset.projsteps) d.open ? openProj.add(d.dataset.projsteps) : openProj.delete(d.dataset.projsteps);
+}, true);
+// finishing a step logs it under the project's P, so project work squeezes the day too
+function doStep(pr, st) {
+  const today = todayStr();
+  st.done = today;
+  state.entries.push({ id: newId(), date: today, p: pr.p, text: `📁 ${pr.name}: ${st.text}`.slice(0, 140), done: true, step: st.id });
+  if (pr.steps.every(s => s.done)) { pr.done = today; return `🏁 Project finished: ${pr.name}! That’s a promise kept.`; }
+  return `✔ Step done. ${pr.steps.filter(s => !s.done).length} to go on ${pr.name}.`;
+}
+const findStep = key => { const [a, b] = String(key).split(':'); const pr = state.projects.find(x => x.id === a); return { pr, st: pr && pr.steps.find(s => s.id === b) }; };
+// mark whatever a session was about as done; returns a message for the toast
+function completeTask(t) {
+  const today = todayStr(), s = t.src || {};
+  if (s.k === 'entry') {
+    const e = state.entries.find(x => x.id === s.id);
+    if (e && !isDone(e)) { if (e.date === today) e.done = true; else carry(e, today, true); return `✔ Done: ${e.text}. You said you would, and you did.`; }
+  }
+  if (s.k === 'step') { const { pr, st } = findStep(`${s.proj}:${s.step}`); if (st && !st.done) return doStep(pr, st); }
+  if (s.k === 'first' && state.firstMove[s.date]) state.firstMove[s.date].done = true;
+  state.entries.push({ id: newId(), date: today, p: t.p, text: t.text, done: true });
+  return `✔ Done: ${t.text}`;
+}
+
+// ---------- squeeze sessions: a short timer on one task, sized for how much energy you have ----------
+const FOCUS_KEY = 'fivePs.focusRun';
+const FOCUS_LENGTHS = [[5, '😮‍💨 5 min', 'running on empty'], [10, '🙂 10 min', 'a solid push'], [25, '🔥 25 min', 'full focus']];
+const FOCUS_MSGS = ['Just this one thing. Everything else can wait.', 'Phone face down. YouTube will still be there.', 'Tired is a feeling, not a stop sign.',
+  'Momentum is building. Keep going.', 'You said you would. This is you doing it.', 'Don’t think about finishing. Think about the next minute.'];
+const RING = 2 * Math.PI * 88;
+let run = null, focusTimer = null;
+try { run = JSON.parse(lsGet(FOCUS_KEY)); } catch (e) {}
+if (!run || typeof run !== 'object' || typeof run.text !== 'string' || !P(run.p)) run = null;
+function saveRun() { if (run) lsSet(FOCUS_KEY, JSON.stringify(run)); else { try { localStorage.removeItem(FOCUS_KEY); } catch (e) {} } }
+function openFocus(task) {
+  if (run && run.phase !== 'pick') { showFocus(); return; } // one session at a time
+  run = { text: task.text, p: task.p, src: task.src || { k: 'free' }, phase: 'pick', worked: 0 };
+  saveRun(); showFocus();
+}
+function startFocus(mins) {
+  const now = Date.now();
+  Object.assign(run, { phase: 'run', segStart: now, segLen: mins * 60000, end: now + mins * 60000 });
+  saveRun(); showFocus();
+}
+function showFocus() {
+  const el = $('focus');
+  if (!run) { el.hidden = true; el.innerHTML = ''; clearInterval(focusTimer); focusTimer = null; return; }
+  const p = P(run.p), worked = Math.round((run.worked || 0) / 60000);
+  let body;
+  if (run.phase === 'pick') {
+    body = `<div class="fmsg">How much have you got right now? Tired counts. Five minutes is a win, and starting is the hard part.</div>
+      <div class="fbtns">${FOCUS_LENGTHS.map(([m, l, s]) => `<button class="big go" data-fmins="${m}">${l}<small>${s}</small></button>`).join('')}</div>
+      <div class="fbtns" style="margin-top:12px"><button data-fcancel="1">Not now</button></div>`;
+  } else if (run.phase === 'run') {
+    body = `<svg class="fring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--empty)" stroke-width="12"/>
+        <circle id="fArc" cx="100" cy="100" r="88" fill="none" stroke="${p.color}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${RING.toFixed(1)}" stroke-dashoffset="${RING.toFixed(1)}" transform="rotate(-90 100 100)"/></svg>
+      <div class="ftime" id="fTime"></div><div class="fmsg" id="fMsg"></div>
+      <div class="fbtns"><button class="go" data-ffinish="1">✔ Finished it</button><button data-fstop="1">⏹ Stop</button></div>`;
+  } else {
+    body = `<div class="ftime">⏰</div><div class="fmsg"><b>Time.</b> ${worked} minute${worked === 1 ? '' : 's'} squeezed. How did it go?</div>
+      <div class="fbtns"><button class="big go" data-ffinish="1">✔ Finished it</button><button class="big" data-fmore="1">+10 min<small>I’m on a roll</small></button><button class="big" data-fstop="1">Stop here<small>log the progress</small></button></div>`;
+  }
+  el.innerHTML = `<div class="fbox" style="--c:${p.color}"><div class="fk">${p.emoji} ${p.name.toUpperCase()} · SQUEEZE SESSION</div><div class="ft">${esc(run.text)}</div>${body}</div>`;
+  el.hidden = false;
+  if (run.phase === 'run') { tickFocus(); if (!focusTimer) focusTimer = setInterval(tickFocus, 1000); }
+  else { clearInterval(focusTimer); focusTimer = null; }
+}
+function tickFocus() {
+  if (!run || run.phase !== 'run') return;
+  const now = Date.now(), left = run.end - now;
+  if (left <= 0) {
+    run.worked = (run.worked || 0) + run.segLen; run.phase = 'end'; saveRun();
+    chime(); focusNotify(run.text); showFocus(); return;
+  }
+  const s = Math.ceil(left / 1000), arc = $('fArc');
+  $('fTime').textContent = `${Math.floor(s / 60)}:${pad(s % 60)}`;
+  if (arc) arc.style.strokeDashoffset = (RING * left / run.segLen).toFixed(1); // the ring fills as time is squeezed
+  $('fMsg').textContent = FOCUS_MSGS[Math.floor((now - run.segStart) / 120000) % FOCUS_MSGS.length];
+}
+function chime() {
+  if (!soundOn) return;
+  const c = ac(); if (!c) return;
+  stopSound(); master = c.createGain(); master.connect(c.destination);
+  [659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.18, 0.9, 'sine', 0.08));
+}
+async function focusNotify(text) {
+  try {
+    if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted' || !navigator.serviceWorker) return;
+    const reg = await navigator.serviceWorker.ready;
+    reg.showNotification('⏰ Squeeze session done', { body: `${text}. Did you finish it?`, tag: 'focus', icon: 'icon-192.png', badge: 'favicon-32.png' });
+  } catch (e) {}
+}
+function finishFocus(completed) {
+  if (!run) return;
+  if (run.phase === 'run') run.worked = (run.worked || 0) + Math.max(0, Math.min(Date.now(), run.end) - run.segStart);
+  const r = run, mins = Math.round((r.worked || 0) / 60000), today = todayStr(), before = dayFull(today);
+  run = null; saveRun(); showFocus();
+  if (mins > 0) state.focus[today] = (Number(state.focus[today]) || 0) + mins;
+  const counts = completed || mins >= 5, wonNow = isEvening() && counts && !state.evenings[today];
+  if (isEvening() && counts) state.evenings[today] = true;
+  let msg;
+  if (completed) msg = completeTask(r);
+  else if (mins >= 1) {
+    state.entries.push({ id: newId(), date: today, p: r.p, text: `⏱ ${mins} min on: ${r.text}`.slice(0, 140), done: true, focus: true });
+    msg = `⏱ ${mins} minute${mins === 1 ? '' : 's'} logged. Progress counts.`;
+  } else msg = 'No worries. Starting again is the whole skill.';
+  save(); render();
+  if (!before && dayFull(today)) celebrate();
+  else toast(msg + (wonNow ? ' 🌙 Evening won.' : ''));
+}
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast'); el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 5000);
+}
+
+// ---------- evening mode: the hours that usually disappear into YouTube ----------
+const EVE_KEY = 'fivePs.evening';
+const EVE_MSGS = [
+  'The next video will still be there in 10 minutes. Squeeze first, scroll after.',
+  'Tired isn’t the same as done. Start for 5 minutes, then decide.',
+  'You don’t need motivation. You need the first two minutes. Pick one below.',
+  'One finished thing tonight beats three hours of other people’s highlights.',
+  'Evenings are where days are won or lost. Win this one.',
+  'Low on energy? Pick the smallest thing. Momentum does the rest.',
+  'Future you is watching what you do in the next hour. Make them proud.',
+];
+let eve = { on: true, from: '19:00' };
+try { Object.assign(eve, JSON.parse(lsGet(EVE_KEY)) || {}); } catch (e) {}
+if (!/^\d{2}:\d{2}$/.test(eve.from)) eve.from = '19:00';
+function isEvening(now = new Date()) {
+  if (!eve.on) return false;
+  const [h, m] = eve.from.split(':').map(Number);
+  return now.getHours() * 60 + now.getMinutes() >= h * 60 + m;
+}
+// up to three good next moves: tomorrow-you's first move, today's plan, the backlog, a missing P, a project step
+let lastPicks = [];
+function nextUp(limit = 3) {
+  const today = todayStr(), doneToday = hitsByDate()[today] || new Set(), groups = [];
+  const fm = state.firstMove[today];
+  if (validFm(fm) && !fm.done) groups.push([{ text: fm.text, p: fm.p, src: { k: 'first', date: today }, why: '⭐ your first move' }]);
+  groups.push(state.entries.filter(e => e.date === today && !isDone(e)).map(e => ({ text: e.text, p: e.p, src: { k: 'entry', id: e.id }, why: 'planned for today' })));
+  groups.push(overdue().map(e => ({ text: e.text, p: e.p, src: { k: 'entry', id: e.id }, why: `waiting since ${dayLabel(e.date)}` })));
+  const gaps = gapInfo().sort((a, b) => b.days - a.days).filter(x => !doneToday.has(x.p.id));
+  groups.push(gaps.map(x => ({ text: ideaAt(x.p.id), p: x.p.id, src: { k: 'free' }, why: `${x.p.name} isn’t squeezed yet` })));
+  groups.push(state.projects.filter(pr => !pr.done).map(pr => { const s = pr.steps.find(x => !x.done); return s && { text: s.text, p: pr.p, src: { k: 'step', proj: pr.id, step: s.id }, why: `next step of ${pr.name}` }; }).filter(Boolean));
+  const out = [], seen = new Set();
+  const add = t => { const k = t.p + '|' + t.text; if (!seen.has(k) && out.length < limit) { seen.add(k); out.push(t); } };
+  groups.forEach(g => g[0] && add(g[0]));   // one from each kind first
+  groups.forEach(g => g.forEach(add));      // then fill up
+  return out;
+}
+function renderEvening() {
+  const el = $('evening'), today = todayStr();
+  if (!isEvening() || current !== today) { el.hidden = true; return; }
+  const m = hitsByDate(), full = dayFull(today), won = !!state.evenings[today];
+  const wonN = Object.values(state.evenings).filter(Boolean).length, mins = Number(state.focus[today]) || 0;
+  const msg = full ? 'You squeezed today dry. Enjoy the evening, YouTube included. 🧃' : EVE_MSGS[hashStr(today + 'eve') % EVE_MSGS.length];
+  let html = `<h2>🌙 Win the evening <small>· ${wonN} evening${wonN === 1 ? '' : 's'} won${mins ? ` · ${mins} min focused today` : ''}</small></h2><div class="evemsg">${esc(msg)}</div>`;
+  if (won) html += `<div class="evewon">✓ Evening won. Everything else tonight is a bonus.${m[today] && m[today].has('play') ? '' : ` <button data-eveplay="1">🎮 Log my downtime as Play</button>`}</div>`;
+  lastPicks = full ? [] : nextUp(3);
+  if (lastPicks.length) html += `<div class="subh">${won ? 'Keep it rolling?' : 'Pick one. Give it 10 minutes.'}</div><ul class="hlist">${lastPicks.map((t, i) =>
+    `<li class="hitem" style="--c:${P(t.p).color}"><span class="dot"></span><span class="ht">${P(t.p).emoji} ${esc(t.text)}</span><span class="hs">${esc(t.why)}</span><button class="go" data-fpick="${i}">▶ Start</button></li>`).join('')}</ul>`;
+  const fm = state.firstMove[tomorrowStr()];
+  html += validFm(fm)
+    ? `<div class="subh">Tomorrow starts with</div><div>${P(fm.p).emoji} <b>${esc(fm.text)}</b> <button data-fmclear="1">✎ Change</button></div>`
+    : `<div class="subh">⭐ Tomorrow’s first move</div><div class="tag">Decide tonight so tomorrow-you doesn’t have to. It will be waiting at the top of your to-do.</div>
+       <form data-firstmove="1"><select data-keep="fmP" aria-label="Which P">${pOpts('payday')}</select><input data-keep="fm" maxlength="140" placeholder="The first thing you’ll do tomorrow" aria-label="Tomorrow's first move"><button type="submit" class="go">Set</button></form>`;
+  el.hidden = false;
+  el.innerHTML = html;
+}
+function updateEveUi() {
+  $('eveBtn').textContent = eve.on ? '🌙 Evening mode: on' : '🌙 Evening mode: off';
+  $('eveTime').hidden = !eve.on; $('eveTime').value = eve.from;
+}
+$('eveBtn').onclick = () => { eve.on = !eve.on; lsSet(EVE_KEY, JSON.stringify(eve)); updateEveUi(); render(); };
+$('eveTime').onchange = e => { if (/^\d{2}:\d{2}$/.test(e.target.value)) { eve.from = e.target.value; lsSet(EVE_KEY, JSON.stringify(eve)); render(); } };
+let wasEvening = isEvening();
+setInterval(() => { const e = isEvening(); if (e !== wasEvening) { wasEvening = e; render(); } }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tickFocus(); });
+
+// ---------- forms and buttons for the sections above ----------
+function extraSubmit(ev) {
+  const f = ev.target, input = f.querySelector('input'), sel = f.querySelector('select');
+  const text = input ? input.value.trim() : '', today = todayStr();
+  if (!f.matches('[data-quick], [data-newproj], [data-stepadd], [data-firstmove]')) return false;
+  ev.preventDefault();
+  if (!text) return true;
+  input.value = '';
+  if (f.dataset.quick) {
+    const date = planTarget();
+    state.entries.push({ id: newId(), date, p: sel.value, text, done: false, planned: true });
+    toast(date === today ? `Added to today. Hit ▶ Start when you’re ready.` : `Planned for ${targetLabel(date)}.`);
+  } else if (f.dataset.newproj) {
+    const pr = { id: newId(), name: text, p: sel.value, steps: [], created: today };
+    state.projects.unshift(pr); save(); render();
+    const inp = document.querySelector(`[data-keep="st-${pr.id}"]`); if (inp) inp.focus();
+    return true;
+  } else if (f.dataset.stepadd) {
+    const pr = state.projects.find(x => x.id === f.dataset.stepadd); if (!pr) return true;
+    pr.steps.push({ id: newId(), text, done: false });
+    save(); render();
+    const inp = document.querySelector(`[data-keep="st-${pr.id}"]`); if (inp) inp.focus();
+    return true;
+  } else if (f.dataset.firstmove) {
+    state.firstMove[tomorrowStr()] = { text, p: sel.value, done: false };
+    toast('⭐ Set. It’ll be waiting for you tomorrow.');
+  }
+  save(); render(); return true;
+}
+function extraClick(t) {
+  const b = t.closest ? t.closest('button') : null; if (!b) return false;
+  const d = b.dataset, today = todayStr();
+  if (d.fentry) { const e = state.entries.find(x => x.id === d.fentry); if (e) openFocus({ text: e.text, p: e.p, src: { k: 'entry', id: e.id } }); return true; }
+  if (d.fstep) { const { pr, st } = findStep(d.fstep); if (st) openFocus({ text: st.text, p: pr.p, src: { k: 'step', proj: pr.id, step: st.id } }); return true; }
+  if (d.fpick) { const p = lastPicks[Number(d.fpick)]; if (p) openFocus(p); return true; }
+  if (d.ffirst) { const fm = state.firstMove[today]; if (validFm(fm)) openFocus({ text: fm.text, p: fm.p, src: { k: 'first', date: today } }); return true; }
+  if (d.nudgefocus) { openFocus({ text: ideaAt(d.nudgefocus), p: d.nudgefocus, src: { k: 'free' } }); return true; }
+  if (d.fmins) { if (run) startFocus(Number(d.fmins)); return true; }
+  if (d.fcancel) { run = null; saveRun(); showFocus(); return true; }
+  if (d.fmore) { if (run) { const now = Date.now(); Object.assign(run, { phase: 'run', segStart: now, segLen: 600000, end: now + 600000 }); saveRun(); showFocus(); } return true; }
+  if (d.ffinish) { finishFocus(true); return true; }
+  if (d.fstop) { finishFocus(false); return true; }
+  if (d.fmdone) {
+    const fm = state.firstMove[today]; if (!validFm(fm)) return true;
+    const before = dayFull(today), msg = completeTask({ text: fm.text, p: fm.p, src: { k: 'first', date: today } });
+    save(); render(); if (!before && dayFull(today)) celebrate(); else toast(msg);
+    return true;
+  }
+  if (d.fmclear) { delete state.firstMove[tomorrowStr()]; save(); render(); return true; }
+  if (d.stepdone) {
+    const { pr, st } = findStep(d.stepdone); if (!st) return true;
+    const before = dayFull(today), msg = doStep(pr, st);
+    save(); render(); if (!before && dayFull(today)) celebrate(); else toast(msg);
+    return true;
+  }
+  if (d.stepdel) { const { pr, st } = findStep(d.stepdel); if (st) { pr.steps = pr.steps.filter(s => s !== st); save(); render(); } return true; }
+  if (d.projfinish) {
+    const pr = state.projects.find(x => x.id === d.projfinish);
+    if (pr && confirm(`Mark “${pr.name}” as finished?`)) { pr.done = today; save(); render(); toast(`🏁 Project finished: ${pr.name}! That’s a promise kept.`); }
+    return true;
+  }
+  if (d.projdel) {
+    const pr = state.projects.find(x => x.id === d.projdel);
+    if (pr && confirm(`Delete the project “${pr.name}”? Steps you already logged stay in your history.`)) { state.projects = state.projects.filter(x => x !== pr); save(); render(); }
+    return true;
+  }
+  if (d.eveplay) {
+    const before = dayFull(today);
+    state.entries.push({ id: newId(), date: today, p: 'play', text: '🎮 Guilt-free downtime. Earned it.', done: true });
+    save(); render(); if (!before && dayFull(today)) celebrate();
+    return true;
+  }
+  return false;
+}
+function updateAppBadge() {
+  try {
+    if (!navigator.setAppBadge) return;
+    const n = neglected().length + overdue().length;
+    (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+  } catch (e) {}
+}
+
+// ---------- nudges: hard-to-miss encouragement when a P has gone quiet ----------
+const NUDGE_DAYS = 3, NUDGE_URGENT = 5, NUDGE_SNOOZE = 3 * 3600e3; // "Later" hides it for 3 hours, not the whole day
 const NUDGE_MSG = {
   payday:      ['Even one outreach message today puts money back in motion.', 'Income grows from small, repeated asks. Make one today.'],
   play:        ['Fun is fuel, not a reward. Give yourself ten minutes of it.', 'Play makes the hard days easier. Go enjoy something.'],
@@ -1355,16 +1759,20 @@ function gapInfo() {
   });
 }
 const neglected = () => gapInfo().filter(x => x.days >= NUDGE_DAYS).sort((a, b) => b.days - a.days);
+const nudgeSnoozed = () => Number(lsGet('fivePs.nudge')) > Date.now();
 function renderNudge() {
   const el = $('nudge'), today = todayStr();
-  const list = lsGet('fivePs.nudge') === today ? [] : neglected();
+  const list = nudgeSnoozed() ? [] : neglected();
   if (!list.length) { el.hidden = true; return; }
   const top = list[0], msgs = NUDGE_MSG[top.p.id], msg = msgs[hashStr(today + top.p.id) % msgs.length];
   const others = list.slice(1).map(x => `${x.p.emoji} ${x.p.name} (${x.days}d)`).join(', ');
+  const head = top.never ? `You haven’t logged any ${top.p.name} yet.` : `${top.p.name} has been quiet for ${top.days} days.`;
   el.hidden = false;
-  el.innerHTML = `<span>${top.p.emoji} <b>${top.never ? `You haven’t logged any ${top.p.name} yet.` : `${top.p.name} has been quiet for ${top.days} days.`}</b> ${esc(msg)}
-    <i>Try: ${esc(ideaAt(top.p.id))}</i> <button data-nudgeuse="${top.p.id}">Use this idea</button>${others ? `<br><small>Also quiet: ${esc(others)}</small>` : ''}</span>
-    <button data-nudgeclose="1" title="Remind me tomorrow">✕</button>`;
+  el.style.setProperty('--c', top.p.color);
+  el.innerHTML = `<div><span style="font-size:1.4rem">${top.p.emoji}</span> <b>${head}</b>${top.days >= NUDGE_URGENT ? ` <b>Don’t let it become ${top.days + 1}.</b>` : ''} ${esc(msg)}
+    <br><i>Try: ${esc(ideaAt(top.p.id))}</i>
+    <div class="nbtns"><button data-nudgefocus="${top.p.id}">▶ Do it now</button><button data-nudgeuse="${top.p.id}">Use this idea</button><button data-nudgeclose="1" title="Remind me in 3 hours">Later</button></div>
+    ${others ? `<small>Also quiet: ${esc(others)}</small>` : ''}</div>`;
 }
 
 // ---------- daily reminder ----------
@@ -1372,6 +1780,7 @@ function renderNudge() {
 // background tab; installed Chromium apps also get a best-effort wake-up via Periodic Background Sync.
 // The service worker can't read localStorage, so settings + today's progress are mirrored to IndexedDB.
 const REMIND_KEY = 'fivePs.reminder';
+const EVENING_LINE = ' Before you reach for YouTube: one 10-minute squeeze.'; // keep in sync with sw.js
 let remind = { on: false, time: '20:00', last: '' };
 try { Object.assign(remind, JSON.parse(localStorage.getItem(REMIND_KEY)) || {}); } catch (e) {}
 
@@ -1414,7 +1823,7 @@ async function maybeRemind() {
   remind.last = today; await saveRemind();
   const reg = await navigator.serviceWorker.ready;
   reg.showNotification('🍊 Squeeze the juice', {
-    body: (done.size ? `${done.size} of ${PS.length} P’s done. Still to go: ${left.join(', ')}.` : 'Nothing squeezed yet today. A few quick wins and the day is yours.') + nudge,
+    body: (done.size ? `${done.size} of ${PS.length} P’s done. Still to go: ${left.join(', ')}.` : 'Nothing squeezed yet today. A few quick wins and the day is yours.') + nudge + EVENING_LINE,
     tag: 'daily-reminder', icon: 'icon-192.png', badge: 'favicon-32.png',
   });
 }
@@ -1468,7 +1877,9 @@ updateInstall();
 
 document.documentElement.style.setProperty('--sq-n', PS.length);
 setSound(soundOn);
+updateEveUi();
 render();
+showFocus(); // a session survives a reload
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

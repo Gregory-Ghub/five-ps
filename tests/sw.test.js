@@ -40,6 +40,7 @@ check('neglect: 2 days is not enough', neglectLine(withLast({ pain: '2026-03-01'
 check('neglect: 3 days triggers', /Pain has been quiet for 3 days/.test(neglectLine(withLast({ pain: '2026-02-28' }), at(21))), neglectLine(withLast({ pain: '2026-02-28' }), at(21)));
 check('neglect: picks the longest-quiet P', /Physical has been quiet for 9 days/.test(neglectLine(withLast({ pain: '2026-02-28', physical: '2026-02-22' }), at(21))));
 check('neglect: record without lastDone is safe', neglectLine(rec(), at(21)) === '');
+check('reminder ends with the evening nudge', /Before you reach for YouTube/.test(reminderText(rec(), at(21)).body));
 check('neglect line is appended to the reminder text', /Passion has been quiet for 5 days/.test(reminderText(withLast({ passion: '2026-02-26' }), at(21)).body));
 
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
